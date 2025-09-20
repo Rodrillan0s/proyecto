@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Método Gráfico - IO</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Investigación Operativa – MAT-329 SB</h1>
+    <h2>Docente: Ing. Jorge Ramírez</h2>
+    <div class="header-buttons">
+      <button onclick="abrirModal()">INTEGRANTES</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="panel">
+      <h2>1) Función objetivo</h2>
+      <div>
+        <label>Optimización</label>
+        <select id="optimizacion">
+          <option value="max">Maximizar</option>
+          <option value="min">Minimizar</option>
+        </select>
+      </div>
+      <div class="fo">
+        Z = <input type="number" id="fo_x1" value="2"> x₁ +
+        <input type="number" id="fo_x2" value="3"> x₂
+      </div>
+
+      <h2>2) Restricciones</h2>
+      <div class="restriccion">
+        <p>x₁ ≥ 0 ; x₂ ≥ 0</p>
+      </div>
+      <div id="restricciones"></div>
+      <button onclick="agregarRestriccion()">+ Añadir restricción</button>
+      <button onclick="limpiarRestricciones()">Limpiar</button>
+
+      <h2>3) Resolver y graficar</h2>
+      <button class="resolver" onclick="resolver()">Graficar y Resolver</button>
+    </div>
+
+    <div class="grafico">
+      <div id="plot"></div>
+      <h3>Vértices factibles</h3>
+      <table id="tabla-resultados">
+        <thead>
+          <tr><th>#</th><th>x₁</th><th>x₂</th><th>Z</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <div class="resultado">
+        Resultado: <span id="resultado-z">Esperando...</span>
+      </div>
+    </div>
+  </main>
+
+ 
+
+  <!-- Modal Integrantes -->
+  <div id="modalIntegrantes" class="modal">
+    <div class="modal-contenido">
+      <span class="cerrar" onclick="cerrarModal()">&times;</span>
+      <h3>Integrantes</h3>
+      <ul>
+        <li> Rodrigo Llanos Vinaya - 223043109</li>
+        <li> Luis Diego Ramirez Heredia - 216073601</li>
+        <li> José María Burela Zurita - 221179828</li>
+        <li> Eddy Marcelo Toledo Quiroga - 223044504</li>
+      </ul>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+     
